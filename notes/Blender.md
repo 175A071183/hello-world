@@ -36,3 +36,89 @@ Tương đương trong Blender:
 Chỉ đọc được tiêu đề ("3D Sculpting a Character Portrait Blender process"), chưa xem hình.
 Quy trình phổ biến: khối cầu → Remesh/Dyntopo → Grab, Clay Strips, Draw (bật Symmetry X)
 → Crease, Inflate, Smooth → mắt bằng khối cầu riêng → Multires cho chi tiết nhỏ.
+
+---
+
+# Đợt 2: 12 video tiếp theo
+
+## A. Kỹ thuật Blender làm theo được ngay
+
+### 4. Mô phỏng vải nhanh (strigoi relic / CGArt, reel 2507735059755490)
+1. Shift+A → Mesh → **Cube** (vật bị phủ), rồi Shift+A → Mesh → **Plane** đặt phía trên.
+2. Chọn Plane → Tab → chuột phải → **Subdivide** (nhiều lần, hoặc Number of Cuts ~30) để vải có đủ lưới mà rủ xuống.
+3. Plane: Properties → **Physics → Cloth** (giữ mặc định: Quality 5, Mass 0.3 kg).
+4. Cube: **Physics → Collision**.
+5. Nhấn **Space** để phát → vải rơi phủ lên khối.
+- Áp dụng: thay Cube bằng nhân vật → khăn choàng, áo choàng (ví dụ ở đầu video).
+- Mẹo: thêm Subdivision Surface + Shade Smooth cho vải mịn; tăng Quality nếu vải xuyên qua vật.
+
+### 5. Làm bàn tay low-poly (Kavkaz, reel 2678074899316758)
+1. Bắt đầu từ **Cube** làm lòng bàn tay → Loop Cut (Ctrl+R) chia 4 cột cho 4 ngón.
+2. Chọn mặt trước từng cột → **E (Extrude)** ra ngón tay, mỗi ngón 3 đốt (Ctrl+R thêm vòng ở khớp).
+3. Ngón cái: extrude từ mặt bên, xoay (R) chéo ra ngoài.
+4. Xoay/cong ngón cho tự nhiên, kéo đỉnh cho bo tròn.
+5. Thêm **Subdivision Surface** → được bàn tay lưới đều, sạch.
+
+### 6. Dựng body nhân vật anime bằng retopology (Kang Iwenk Kurniawan, 2 video)
+(reel 2317505442456575 và 2550715738683707)
+- Đặt **ảnh model sheet** (trước/bên) làm nền, dùng add-on **RetopoFlow** để vẽ lưới.
+- Bắt đầu bằng khối hộp thô (ngực) → tăng dần số cạnh → kéo theo viền ảnh.
+- **Topology quan trọng**: vòng cạnh tròn đồng tâm quanh ngực, vai, khớp; lưới chạy theo cơ thể.
+- Tay/chân: kéo dài ống trụ (extrude vòng cạnh), ngón tay làm từng ống riêng rồi nối vào bàn tay.
+- Dùng Sculpt (Smooth/Grab) để làm mềm hình dáng, rồi quay lại Edit Mode chỉnh đỉnh.
+- Video có overlay phím chuột: Middle Mouse = xoay view, Shift+Middle = pan, Alt+Right = chọn loop.
+
+### 7. Luffy Gear 5: box modeling từ model sheet (Isma EM, reel 1164616729383336)
+- Đặt 2 ảnh tham chiếu (trước + bên) vuông góc nhau.
+- Mặt: bắt đầu từ vài mặt phẳng quanh mắt/miệng, **E** extrude cạnh, **G** di chuyển, **G Z** khoá trục,
+  **S** scale, **Ctrl+R** loop cut, **Ctrl+B** bevel → vẽ dần lưới theo ảnh.
+- Thân/tay/chân: dựng khối hộp thô rồi chỉnh.
+- Tóc mây: làm khối riêng, lưới dày, tạo hình xoắn.
+
+### 8. Rig chân với Corrective Bones + Bendy Bones (Beten_3D / rigging.pro, reel 1131868392575197)
+- Khi gập gối mạnh, mesh bị "móp"/mất thể tích ở đùi và bắp chân.
+- Giải pháp: thêm **corrective bones** (xương phụ) và bật **Bendy Bones (B-Bones)** cho xương đùi/ống chân
+  (Bone Properties → Bendy Bones → Segments > 1).
+- Kết quả: đùi và bắp chân "ép" lại tự nhiên, giữ thể tích ở tư thế cực đoan.
+
+### 9. 3D → Anime: 9 bước (Studio Ryubicon, reel 2436017103598724)
+1. **Toon shader** (Shader to RGB + Color Ramp kiểu Constant)
+2. **Textures** tô phẳng
+3. **Outlines** (Solidify với Flip Normals + vật liệu đen, hoặc Line Art / Freestyle)
+4. **Rim Light** (đèn viền phía sau)
+5. **Fog** (sương mù/Volume, hoặc Mist pass)
+6. **Lighting** (ánh sáng hợp bối cảnh)
+7. **Render Properties** (chỉnh View Transform về Standard để màu không bị nhạt)
+8. **Depth of Field** (camera làm mờ hậu cảnh)
+9. **Bloom** (phát sáng: Glare node trong Compositor)
+
+## B. Sculpt (điêu khắc), chủ yếu là timelapse để xem quy trình
+
+### 10. Speedsculpt Ettin, quái 2 đầu (RavenCrow Minis, reel 1818300012567508). **Làm trong Blender**
+- Dựng **khối hộp thô** (blockout) cho từng phần → sculpt (Clay Strips, Crease, Draw Sharp) thành cơ bắp, nếp da.
+- Phụ kiện (khiên, thắt lưng, sừng): mesh riêng bằng box modeling.
+- Mục đích: in 3D miniatures cho DnD/Warhammer.
+
+### 11. Dabi (Laura Mercadal, reel 1627087545406858). **ZBrush + Blender**
+- Sculpt trong ZBrush: khối đầu → mặt → tóc nhọn (từng mảng) → chỉ khâu (mảnh nhỏ lặp lại) → cổ áo.
+- Render trong Blender: ánh sáng xanh lạnh, rim light, hạt bụi.
+- Lời khuyên của tác giả: **lùi lại nhìn tổng thể thường xuyên**, đừng chỉnh quá tay.
+
+### 12. Bust nhân vật hoạt hình (gu cleve 3d, reel 1861593668393108). **ZBrush**
+- 3 giờ rút còn 1 phút 20. Đặt **concept 2D ở nền**, chỉnh khối 3D khớp với tranh từ nhiều góc.
+- Các phần riêng: mũ, tai, tóc, mắt. Phong cách stylized: mũi dài, cằm to.
+
+### 13. Bust nữ elf (Sergio Velandia / Zbrushtuts, reel 40501100292869719). **ZBrush**
+- Chi tiết mắt, môi, mũi kỹ. Tóc làm bằng các dải dài. Polypaint màu da nhẹ.
+
+### 14. Vẽ tóc stylized (Chicken War Studio, reel 873984525153156). **ZBrush, tiếng Việt**
+- Dùng cọ **Curve Tube** vẽ lọn tóc → bỏ khớp thừa / thu nhỏ đầu lọn.
+- **Move** cho đẹp hình → **Ctrl+D** (nhân đôi, tăng độ chia) → Move chỉnh tiếp → kéo phần đuôi loe ra.
+- Tóc làm **từng mảng lớn** trước, rồi chia nhỏ dần.
+
+> 💡 Trong Blender, tương đương Curve Tube của ZBrush: vẽ Bezier Curve + Geometry → Bevel (Depth)
+> + Taper. Hoặc dùng brush **Snake Hook** trong Sculpt Mode.
+
+## Gợi ý thứ tự học (từ dễ tới khó)
+1. Spin (bình gốm) → 2. Cloth sim → 3. Bàn tay box modeling → 4. Toon shader (3D → Anime)
+→ 5. Body anime + retopology → 6. Sculpt (blockout → chi tiết) → 7. Rig + Bendy Bones
