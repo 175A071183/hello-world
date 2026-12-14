@@ -122,3 +122,22 @@ Quy trình phổ biến: khối cầu → Remesh/Dyntopo → Grab, Clay Strips, 
 ## Gợi ý thứ tự học (từ dễ tới khó)
 1. Spin (bình gốm) → 2. Cloth sim → 3. Bàn tay box modeling → 4. Toon shader (3D → Anime)
 → 5. Body anime + retopology → 6. Sculpt (blockout → chi tiết) → 7. Rig + Bendy Bones
+
+---
+
+# Đợt 3
+
+## 15. Sculpt động vật, rồng và texture cho trang sức (Rhino Jfr, reel 1910328216453199)
+Video dài 8 phút giới thiệu các ví dụ làm trong **Rhino JFR** (phần mềm CAD trang sức), không phải Blender.
+Kỹ thuật thấy được và cách làm tương đương trong Blender:
+
+| Kỹ thuật trong video | Làm trong Blender |
+| --- | --- |
+| Đầu sư tử, khỉ, rồng: từ khối cầu sculpt dần ra chi tiết | Sculpt Mode: UV Sphere → Remesh → Grab, Clay Strips → Crease cho bờm/vảy |
+| Vòng nhẫn phủ hoa văn lưới/kim cương lặp lại từ thư viện texture | Ảnh đen trắng (heightmap) → Subdivision + **Displace** modifier (Texture = ảnh, Coordinates = UV) |
+| Dải hoa văn 2D (hoa, lá cuộn) "uốn" quanh vòng nhẫn thành phù điêu | Làm phù điêu trên tấm phẳng → **Curve modifier** hoặc **Simple Deform (Bend 360°)** để quấn quanh vòng |
+| Hoa văn cuộn (scroll/filigree) dựng từ đường cong | Bezier Curve vẽ đường xoắn → Bevel có Taper → Convert to Mesh |
+| Rải đá/vảy kín bề mặt cong (vòng tròn xanh lấp đầy) | **Geometry Nodes**: Distribute Points on Faces (Poisson Disk) → Instance on Points (viên đá/vảy) → Align to normal |
+| Đài sen nhiều cánh | Làm 1 cánh → **Array** với Object Offset là Empty xoay (360°/số cánh) = mảng hình tròn |
+| Vân vỏ cây, vảy rồng phủ lên khối | Sculpt brush có **Texture** (Stroke: Area Plane / Anchored), hoặc Displace bằng ảnh |
+| Xuất mô hình để đúc/in 3D | Kiểm tra mesh kín (3D Print Toolbox: Non-manifold, Thickness) → xuất STL |
