@@ -141,3 +141,16 @@ Kỹ thuật thấy được và cách làm tương đương trong Blender:
 | Đài sen nhiều cánh | Làm 1 cánh → **Array** với Object Offset là Empty xoay (360°/số cánh) = mảng hình tròn |
 | Vân vỏ cây, vảy rồng phủ lên khối | Sculpt brush có **Texture** (Stroke: Area Plane / Anchored), hoặc Displace bằng ảnh |
 | Xuất mô hình để đúc/in 3D | Kiểm tra mesh kín (3D Print Toolbox: Non-manifold, Thickness) → xuất STL |
+
+## 16. Bust nữ đeo mặt nạ, tóc bob (Sergio Velandia / Zbrushtuts, reel 1146009928397792). **ZBrush**
+Video timelapse 35 giây. Nhân vật rất gần Checkmate: tóc bob có mái bằng, mắt kẻ đậm, lông mi dày, môi mảnh, hình xăm ở vai.
+
+| Kỹ thuật trong video | Làm trong Blender |
+| --- | --- |
+| Mái tóc là **các mảng khối dày tách rời** (như những tấm phẳng), có khe hở giữa các mảng; phần dài phía sau cũng là các mảng lớn | Mỗi mảng là một khối riêng: Cube → Subdivision → Grab/Move cho cong theo đầu. Giữ khe giữa các mảng để tạo bóng đổ rõ. Chỉ chia nhỏ sau khi khối lớn đã đẹp |
+| **Lông mi là hình khối riêng**, nhọn, dày, xếp quanh mí như răng cưa | Làm 1 sợi lông mi (cone dẹt, cong) → Array + Curve modifier chạy theo đường mí. Hoặc Geometry Nodes: Instance on Points dọc cạnh mí |
+| Mí mắt, viền kẻ mắt, môi: tách bằng **Polygroups/mask**, sculpt nét sắc bằng Dam Standard | Sculpt: **Draw Sharp / Crease** cho đường mí. Face Sets (Ctrl+W) để tách vùng rồi Mask theo Face Set |
+| **Tô màu thẳng lên mesh** (Polypaint): da, má hồng, son, phấn mắt | **Vertex Paint** hoặc **Texture Paint** (cần UV) với màu phẳng, mềm |
+| Mặt nạ: khối riêng ôm mặt, cạnh vát, có gai và hoa văn xoắn nổi | Duplicate vùng mặt (Shift+D vùng đã chọn → P Separate) → Solidify → sculpt hoa văn. Gai = cone dẹt |
+| Hình xăm trên vai: hình 2D có màu dán lên da | Ảnh PNG nền trong suốt → Texture Paint với Stencil, hoặc trộn ảnh vào vật liệu da bằng Mix + Alpha (UV Project) |
+| Xem lại tổng thể từ nhiều góc, so với ảnh concept ở góc màn hình | Mở thêm cửa sổ Image Editor để hiện concept bên cạnh viewport |
